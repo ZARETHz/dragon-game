@@ -1,0 +1,226 @@
+/* Estilos base para el body */
+body {
+    position: relative;
+    color: #f0f0f0;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 40px;
+    padding-bottom: 20px;
+    transition: background-image 1s ease-in-out;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Overlay oscuro usando pseudo-elemento */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Clases para los diferentes fondos */
+.bg-battle-1 {
+    background-image: url('../img/lon.jpeg');
+    z-index: -1;
+}
+
+.bg-battle-2 {
+    background-image: url('../img/a.jpeg');
+    z-index: -1;
+}
+
+.bg-battle-3 {
+    background-image: url('../img/e.jpg');
+    z-index: -1;
+}
+
+/* Aseguramos que el contenido esté por encima del overlay */
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+.game-container {
+    background-color: rgba(10, 10, 10, 0);
+    border: 3px solid #ffc107;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 0 30px rgba(255, 193, 7, 0.4);
+    max-width: 90%;
+    width: 600px;
+    text-align: center;
+}
+
+/* Título principal DRAGON GAME */
+h1 {
+    color: #ffcc00;
+    font-family: 'Bangers', cursive;
+    font-size: 4.5rem;
+    margin-bottom: 25px;
+    text-shadow: 0 0 10px #ff9900, 0 0 25px #ffcc00, 0 0 40px #ff9900;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+    transform: skew(-5deg);
+}
+
+/* Línea divisoria */
+.text-danger {
+    border-color: #ff4500 !important;
+    height: 3px;
+    opacity: 1;
+    margin-bottom: 30px;
+    box-shadow: 0 0 10px #ff4500, 0 0 20px rgba(255, 69, 0, 0.5);
+}
+
+/* Botones circulares de selección de personaje */
+.btn.rounded-circle {
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease-in-out;
+    border: 3px solid #666;
+}
+
+.btn.rounded-circle:hover {
+    transform: scale(1.15) rotate(2deg);
+    box-shadow: 0 0 18px #fff, 0 0 30px #ffffff80;
+    cursor: pointer;
+    border-color: #fff;
+}
+
+.btn.rounded-circle.selected {
+    transform: scale(1.3) rotate(0deg);
+    border: 6px solid #ff4500 !important;
+    box-shadow: 0 0 20px #ff4500, 0 0 35px rgba(255, 69, 0, 0.7), 0 0 50px rgba(255, 69, 0, 0.3);
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        box-shadow: 0 0 20px #ff4500, 0 0 35px rgba(255, 69, 0, 0.7);
+    }
+    to {
+        box-shadow: 0 0 25px #ff4500, 0 0 45px rgba(255, 69, 0, 0.9);
+    }
+}
+
+/* Botones de acción "aceptar" */
+#btn_py1,
+#btn_py2 {
+    font-family: 'Bangers', cursive;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    margin-top: 20px;
+    padding: 10px 30px;
+    transition: all 0.2s ease-out;
+    border-radius: 10px;
+    text-shadow: 1px 1px 2px #000;
+}
+
+#btn_py1.btn-primary {
+    background-color: #ff4500;
+    border-color: #e63900;
+    box-shadow: 0 5px 0 #e63900;
+}
+
+#btn_py1.btn-primary:hover {
+    background-color: #e63900;
+    border-color: #cc3300;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #cc3300, 0 0 15px rgba(255, 69, 0, 0.8);
+}
+
+#btn_py1.btn-primary:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #cc3300;
+}
+
+#btn_py2.btn-success {
+    background-color: #1e8449;
+    border-color: #1a713e;
+    box-shadow: 0 5px 0 #1a713e;
+}
+
+#btn_py2.btn-success:hover {
+    background-color: #1a713e;
+    border-color: #165e33;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #165e33, 0 0 15px rgba(30, 132, 73, 0.8);
+}
+
+#btn_py2.btn-success:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #165e33;
+}
+
+/* Estilo para el scoreboard de píxeles original (si aún se usa) */
+.scoreboard-pixel {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.2rem;
+    text-shadow: 2px 2px #000;
+    white-space: nowrap;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 5px;
+    border: 2px solid #fff;
+    display: inline-flex;
+}
+
+#batalla {
+    min-height: 60vh;
+    padding: 20px;
+    border-radius: 10px;
+    transition: background-image 1s ease-in-out;
+}
+
+/* --- Estilos para la Tabla de Revancha --- */
+#tabla-revancha {
+    position: fixed; /* Fija la tabla en la pantalla */
+    top: 20px;
+    left: 20px;
+    width: 280px; /* Ancho de la tabla */
+    background-color: rgba(10, 10, 20, 0.8); /* Fondo oscuro semi-transparente */
+    border: 3px solid #ffc107; /* Borde dorado como el resto del juego */
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 193, 7, 0.5); /* Resplandor */
+    z-index: 1000; /* Se asegura que esté por encima de todo */
+    font-family: 'Press Start 2P', cursive; /* Fuente de estilo retro/pixel */
+    padding: 10px;
+    color: #fff;
+}
+
+#tabla-revancha table {
+    width: 100%;
+    border-collapse: collapse; /* Une los bordes de las celdas */
+}
+
+#tabla-revancha th {
+    font-size: 1.2rem;
+    color: #ffcc00;
+    text-shadow: 2px 2px #d33; /* Sombra roja */
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ffc107;
+    text-align: center;
+}
+
+#tabla-revancha td {
+    padding: 12px 8px;
+    font-size: 0.9rem;
+}
+
+/* Estilo para el puntaje, para que destaque */
+#tabla-score-p1, #tabla-score-p2 {
+    text-align: right;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #00ff00; 
+}
